@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Archive, BellRing, ClipboardPlus, LayoutDashboard, LogOut, Menu, Package, Truck, X } from 'lucide-react';
+import { Archive, BellRing, ClipboardPlus, LayoutDashboard, LogOut, Menu, Package, Truck, X, Image } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
@@ -16,6 +16,8 @@ export default function AdminLayout({ children }) {
     ? { title: 'Products', description: 'Manage inventory, pricing, availability and dealer-facing product details.' }
     : pathname === '/categories'
       ? { title: 'Categories', description: 'Organize products into clear groups that dealers can browse.' }
+      : pathname === '/banners'
+      ? { title: 'Banners', description: 'Upload and manage homepage and campaign banners with responsive sizes.' }
       : pathname === '/vendor-registration'
         ? { title: 'Vendor Registration', description: 'Register a supplier and record company, stock, contact and payment details.' }
       : pathname === '/vendors'
@@ -82,6 +84,12 @@ export default function AdminLayout({ children }) {
       items: [
         { to: '/product-enquiries', label: 'Product Enquiries', Icon: BellRing },
         { to: '/sales-requests', label: 'Sales Requests', Icon: BellRing },
+      ],
+    },
+    {
+      label: 'Content',
+      items: [
+        { to: '/banners', label: 'Banners', Icon: Image },
       ],
     },
     {

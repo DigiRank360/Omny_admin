@@ -3,8 +3,8 @@ import axios from 'axios';
 // Determine if we're in production (via domain) or development (localhost)
 const isProduction = !window.location.hostname.includes('localhost') && window.location.hostname !== '127.0.0.1';
 const baseURL = isProduction 
-  ? (import.meta.env.VITE_API_URL_PROD || 'https://omnyxglobal.com:5006/api')
-  : (import.meta.env.VITE_API_URL || 'http://localhost:5006/api');
+  ? (import.meta.env.VITE_API_URL_PROD || 'https://omnyxglobal.com/api')
+  : (import.meta.env.VITE_API_URL || 'http://localhost:3002/api');
 
 const api = axios.create({ baseURL });
 api.interceptors.request.use(c => {

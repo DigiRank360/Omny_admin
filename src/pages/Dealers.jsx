@@ -31,12 +31,12 @@ export default function Dealers() {
     if (!confirm('Delete this dealer?')) return;
     try { await api.delete(`/dealers/${id}`); toast.success('Deleted'); load(); } catch (e) { toast.error(errMsg(e)); }
   };
-  const s = data.stats;
+  const s = data.stats || {};
 
   return (
     <main>
         <section aria-label="Dealer application summary" className="grid gap-3 sm:grid-cols-3">
-          {[['Pending', s.pending, 'text-amber-600'], ['Approved', s.approved, 'text-green-600'], ['Rejected', s.rejected, 'text-red-600']].map(([l, n, c]) => (
+          {[['Pending', s.pending || 0, 'text-amber-600'], ['Approved', s.approved || 0, 'text-green-600'], ['Rejected', s.rejected || 0, 'text-red-600']].map(([l, n, c]) => (
             <div key={l} className="admin-panel flex items-center justify-between p-4"><div><p className="text-xs font-semibold text-slate-500">{l} dealers</p><p className={`mt-1 text-2xl font-bold ${c}`}>{n || 0}</p></div><span className={`h-9 w-1 rounded-full ${l === 'Pending' ? 'bg-amber-400' : l === 'Approved' ? 'bg-emerald-500' : 'bg-red-400'}`} /></div>))}
         </section>
         <section className="admin-panel mt-5 p-4 sm:p-5">

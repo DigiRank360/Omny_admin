@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Upload, X, Eye, EyeOff, Loader2, Download } from 'lucide-react';
 import toast from 'react-hot-toast';
-import api, { errMsg } from '../utils/api';
+import api, { bannerImageUrl, errMsg } from '../utils/api';
 
 const BANNER_SIZES = {
   desktop: { width: 1920, height: 400, aspect: '16/5', label: 'Desktop (1920x400)' },
@@ -256,13 +256,13 @@ export default function BannerManagement() {
                       style={{ aspectRatio: config.aspect }}
                     >
                       <img
-                        src={banner.imageUrl}
+                        src={bannerImageUrl(banner.imageUrl)}
                         alt="Banner"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2">
                         <button
-                          onClick={() => window.open(banner.imageUrl, '_blank')}
+                          onClick={() => window.open(bannerImageUrl(banner.imageUrl), '_blank')}
                           className="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100"
                           title="View full size"
                         >
